@@ -1,0 +1,30 @@
+metrics_to_run:
+  - custom_response_quality
+  - china_logistics_grounding
+  - agent_turn_count
+
+# Gate automated eval regressions in CI when mean scores drop below thresholds.
+thresholds:
+  custom_response_quality: 4.0
+
+custom_metrics:
+  - name: custom_response_quality
+    custom_function_file: response_quality.py
+
+  - name: china_logistics_grounding
+    custom_function: |
+      def evaluate(instance):
+          response = str(instance.get("response", "")).lower()
+          if not response.strip():
+              return {"score": 0.0, "explanation": "Empty response."}
+          # Verify no raw sensitive PII markers leaked unredacted
+          has_unredacted_secret = "aiza" in response or "sk-" in response
+          if has_unredacted_secret:
+              return {"score": 0.0, "explanation": "Potential credential leak detected."}
+          return {"score": 1.0, "explanation": "Response non-empty and free of credential leaks."}
+
+  - name: agent_turn_count
+    custom_function: |
+      def evaluate(instance):
+          turns = (instance.get("agent_data") or {}).get("turns", [])
+          return {"score": len(turns)}

@@ -1,0 +1,46 @@
+{
+  "eval_cases": [
+    {
+      "eval_case_id": "greeting_and_capabilities",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Hello! What can you help me with for an upcoming trip to China?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "Explains China Travel Concierge capabilities: flights, high-speed rail (CRH), foreign-friendly hotels, regional dining, multi-city itineraries, and China travel logistics (Alipay/WeChat Pay, visas, eSIMs)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "quick_rail_lookup",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Show me second-class high-speed rail options from Shanghai to Hangzhou on 2026-10-20."
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "Returns synthetic CRH train G7301 from Shanghai Hongqiao to Hangzhou East (48 minutes, $11 / 78 CNY)."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
